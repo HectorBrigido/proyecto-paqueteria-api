@@ -1,0 +1,9 @@
+# Entorno Virtual
+venv/
+
+# Base de datos local
+db.sqlite3
+
+# Archivos de Python
+__pycache__/
+*.pyc
