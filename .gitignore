@@ -1,9 +1,30 @@
-# Entorno Virtual
-venv/
+# Archivos de Bytecode de Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
 
 # Base de datos local
 db.sqlite3
+db.sqlite3-journal
 
-# Archivos de Python
-__pycache__/
-*.pyc
+# Archivos de entorno - ¡MUY IMPORTANTE!
+# Contendrá nuestras claves secretas.
+.env
+
+# Directorios de virtualenv
+venv/
+env/
+.venv/
+
+# Archivos de logs
+*.log
+
+# Archivos de configuración de IDEs
+.vscode/
+.idea/
+
+# Archivos estáticos y de medios generados por Django
+# (No los archivos fuente, sino los que se recolectan con collectstatic)
+/static/
+/media/
