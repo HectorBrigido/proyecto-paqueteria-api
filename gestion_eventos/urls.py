@@ -15,17 +15,25 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path, include
-from rest_framework.routers import DefaultRouter
-from .views import ProtectedListView, GuiaViewSet
+from django.urls import path
+from gestion_eventos.views import GuiaViewSet
 
-# Crear un router y registrar nuestro viewset con él.
-router = DefaultRouter()
-router.register(r'guias', GuiaViewSet, basename='guia')
+# Mapeo de las acciones del ViewSet a las vistas individuales.
+guia_list = GuiaViewSet.as_view({'get': 'list'})
+guia_create = GuiaViewSet.as_view({'post': 'create'})
+guia_detail = GuiaViewSet.as_view({
+    'get': 'retrieve',
+    'put': 'update',
+    'patch': 'partial_update',
+    'delete': 'destroy'
+})
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('my-products/', ProtectedListView.as_view(), name='my-products-list'),
-    # Las URLs de la API son ahora generadas automáticamente por el router.
-    path('api/', include(router.urls)),
+    # URLs para la API de Guías
+    path('api/crear-guia/', guia_create, name='crear-guia'),
+    path('api/actualizar-guia/<int:pk>/', guia_detail, name='actualizar-guia'),
+    path('api/obtener-guia/<int:pk>/', guia_detail, name='obtener-guia'),
+    path('api/eliminar-guia/<int:pk>/', guia_detail, name='eliminar-guia'),
+    path('api/guias/', guia_list, name='listar-guias'), # Endpoint adicional para listar todas las guías del usuario
 ]
